@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class CatatanPengaduan extends Model
+{
+    use HasFactory;
+
+    protected $table = 'catatan_pengaduan';
+
+    protected $fillable = [
+        'pengaduan_id',
+        'user_id',
+        'catatan',
+    ];
+
+    public function pengaduan()
+    {
+        return $this->belongsTo(Pengaduan::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
